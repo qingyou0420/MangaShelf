@@ -560,8 +560,8 @@ fn watch_root_windows(
             if name_end <= byte_slice.len() && name_bytes_len >= 2 {
                 let u16_count = name_bytes_len / 2;
                 let mut wide_chars = Vec::with_capacity(u16_count);
-                for pair in byte_slice[name_start..name_start + u16_count * 2].chunks_exact(2) {
-                    wide_chars.push(u16::from_le_bytes([pair[0], pair[1]]));
+                for &pair in byte_slice[name_start..name_end].as_chunks::<2>().0 {
+                    wide_chars.push(u16::from_le_bytes(pair));
                 }
                 let rel_path = String::from_utf16_lossy(&wide_chars);
                 if let Some(changed) = normalize_changed_comic_path(root, &rel_path) {

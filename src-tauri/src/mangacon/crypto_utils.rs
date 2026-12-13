@@ -217,10 +217,8 @@ pub fn aes128_cbc_decrypt_pkcs7(
     let mut out = Vec::with_capacity(ciphertext.len());
     let mut prev_block = *iv;
 
-    for chunk in ciphertext.chunks_exact(16) {
-        let mut block = [0u8; 16];
-        block.copy_from_slice(chunk);
-        let cipher_copy = block;
+    for &cipher_copy in ciphertext.as_chunks::<16>().0 {
+        let mut block = cipher_copy;
         aes128_decrypt_block(&mut block, &round_keys);
         for i in 0..16 {
             block[i] ^= prev_block[i];
@@ -360,7 +358,7 @@ pub(crate) fn encrypt_copymanga_results_for_test(
     let mut hex_out = String::with_capacity(16 + padded.len() * 2);
     hex_out.push_str(iv_prefix);
     let mut prev = iv;
-    for chunk in padded.chunks_exact(16) {
+    for chunk in padded.as_chunks::<16>().0 {
         let mut block = [0u8; 16];
         for i in 0..16 {
             block[i] = chunk[i] ^ prev[i];

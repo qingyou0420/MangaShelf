@@ -823,7 +823,7 @@ impl LibraryDatabase {
             let mut upd_stmt = tx.prepare_cached(
                 "UPDATE chapters SET ordinal = ?1, special_kind = ?2 WHERE id = ?3",
             )?;
-            for (_comic_id, items) in by_comic.iter_mut() {
+            for items in by_comic.values_mut() {
                 let mut ch_only: Vec<Chapter> = items.iter().map(|(c, _, _)| c.clone()).collect();
                 if ch_only.iter().any(|c| {
                     c.special_kind == ChapterKind::Regular
