@@ -1,0 +1,78 @@
+:root,
+:root[data-theme="light"],
+.app-shell.theme-light {
+  color-scheme: light;
+  font-family:
+    "Segoe UI Variable",
+    "Segoe UI",
+    "Microsoft YaHei UI",
+    "Microsoft YaHei",
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --ink: #16141a;
+  --muted: #6b6570;
+  --ink-muted: #6b6570;
+  --line: #e8e2dc;
+  --surface: #fffdfb;
+  --surface-raised: #ffffff;
+  --surface-alt: #f8f4ef;
+  --page: #f3eee8;
+  --sidebar: #f7f3ee;
+  --fill: #efe8e1;
+  --fill-hover: #e7ddd4;
+  --accent: #c2412b;
+  --accent-rgb: 194, 65, 43;
+  --accent-hover: #a33421;
+  --accent-soft: #f8e4de;
+  --accent-text: #ffffff;
+  --danger: #b42318;
+  --shadow-1: 0 1px 2px rgba(40, 24, 16, 0.06);
+  --shadow-2: 0 8px 24px rgba(40, 24, 16, 0.1);
+  --shadow-3: 0 18px 40px rgba(40, 24, 16, 0.16);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-base: 14px;
+  --text-lg: 15px;
+  --text-xl: 22px;
+}
+
+:root[data-theme="dark"],
+.app-shell.theme-dark {
+  color-scheme: dark;
+  --ink: #f0ece8;
+  --muted: #a39890;
+  --ink-muted: #a39890;
+  --line: #3a342f;
+  --surface: #1c1a18;
+  --surface-raised: #24211e;
+  --surface-alt: #181614;
+  --page: #12110f;
+  --sidebar: #161412;
+  --fill: #252220;
+  --fill-hover: #2e2a27;
+  --accent: #e07058;
+  --accent-rgb: 224, 112, 88;
+  --accent-hover: #ef8a72;
+  --accent-soft: #3a221c;
+  --accent-text: #1a100e;
+  --danger: #f97066;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --shadow-3: 0 18px 40px rgba(0, 0, 0, 0.42);
+}
+
+html,
+body {
+  background: var(--page);
+  color: var(--ink);
+}

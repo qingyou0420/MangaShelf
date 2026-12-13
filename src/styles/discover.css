@@ -1,0 +1,589 @@
+/* ============================================================================
+ * Online Discovery View, Real-Time Dedupe Badges & Similar-Comic Modal
+ * ============================================================================ */
+
+.discover-view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.discover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.discover-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.discover-title-row h1 {
+  margin: 0;
+}
+
+.discover-subtitle {
+  font-size: var(--text-xs);
+}
+
+.discover-search-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 300px;
+  max-width: 480px;
+}
+
+.discover-search-field {
+  flex: 1;
+}
+
+.compact-clear-btn {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+}
+
+.discover-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.discover-source-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.discover-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.discover-filter-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.discover-pill-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.discover-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--fill);
+  color: var(--ink);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.discover-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.discover-select-wrap .ui-select-trigger {
+  min-height: 30px;
+  padding: 0 10px;
+  background: var(--fill);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.discover-select-wrap .ui-select-menu {
+  min-width: 140px;
+  max-height: 280px;
+  overflow-y: auto;
+  z-index: 25;
+}
+
+.discover-dedupe-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.discover-collection-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.discover-hide-dup-toggle {
+  font-size: 13px;
+}
+
+.discover-hidden-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+:root[data-theme="dark"] .discover-hidden-pill,
+.app-shell.theme-dark .discover-hidden-pill {
+  background: rgba(52, 211, 153, 0.16);
+  color: #6ee7b7;
+}
+
+.discover-batch-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--fill);
+  border: 1px solid var(--line);
+}
+
+.discover-batch-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-xs);
+}
+
+.discover-progress-banner,
+.discover-result-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.discover-progress-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  font-size: var(--text-xs);
+}
+
+.discover-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  gap: 16px;
+}
+
+.discover-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.discover-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.discover-card.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.25);
+}
+
+.discover-card.already-owned {
+  opacity: 0.86;
+}
+
+.discover-card-cover {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--fill);
+  overflow: hidden;
+}
+
+.discover-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.discover-select-check {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: rgba(15, 23, 42, 0.52);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.discover-select-check.checked {
+  background: var(--accent);
+  border-color: #fff;
+}
+
+.discover-dedupe-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  backdrop-filter: blur(4px);
+  z-index: 2;
+}
+
+.discover-dedupe-badge.new {
+  background: rgba(5, 150, 105, 0.9);
+}
+
+.discover-dedupe-badge.inQueue {
+  background: rgba(37, 99, 235, 0.9);
+}
+
+.discover-dedupe-badge.inLibrary {
+  background: rgba(71, 85, 105, 0.88);
+}
+
+.discover-dedupe-badge.suspectedDuplicate,
+.discover-dedupe-badge.similar {
+  background: rgba(217, 119, 6, 0.92);
+}
+
+.discover-status-chip {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.discover-status-chip.completed {
+  background: rgba(16, 185, 129, 0.84);
+}
+
+.discover-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  flex: 1;
+}
+
+.discover-card-title {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.discover-card-meta {
+  margin: 0;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.discover-variant-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.discover-source-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--fill);
+  color: var(--ink-muted, var(--muted));
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.discover-source-pill.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+  background: transparent;
+}
+
+.discover-dup-hint {
+  margin: 0;
+  font-size: 11px;
+  color: #b45309;
+  line-height: 1.35;
+}
+
+:root[data-theme="dark"] .discover-dup-hint,
+.app-shell.theme-dark .discover-dup-hint {
+  color: #fcd34d;
+}
+
+.discover-card-actions {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.discover-import-btn {
+  flex: 1;
+  justify-content: center;
+}
+
+.discover-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 10px 0 20px;
+}
+
+.discover-offline-card,
+.discover-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 40px 24px;
+}
+
+.discover-empty-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.discover-batch-links-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+}
+
+.discover-batch-links-panel h2 {
+  margin: 0;
+}
+
+.discover-batch-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--fill);
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.discover-batch-links-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.discover-batch-links-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.discover-card.skeleton .skeleton-box {
+  background: linear-gradient(
+    90deg,
+    var(--fill) 25%,
+    var(--line) 50%,
+    var(--fill) 75%
+  );
+  background-size: 200% 100%;
+  animation: discover-shimmer 1.3s ease-in-out infinite;
+}
+
+.skeleton-line {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--fill);
+}
+
+.skeleton-line.wide {
+  width: 82%;
+}
+
+.skeleton-line.short {
+  width: 54%;
+}
+
+@keyframes discover-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.discover-similar-modal {
+  width: min(560px, 100%);
+  max-height: 82vh;
+}
+
+.discover-similar-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.discover-similar-head h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.discover-similar-icon {
+  color: #d97706;
+  flex-shrink: 0;
+}
+
+:root[data-theme="dark"] .discover-similar-icon,
+.app-shell.theme-dark .discover-similar-icon {
+  color: #fbbf24;
+}
+
+.discover-similar-lead {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.discover-similar-note {
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.discover-similar-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.discover-similar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--fill);
+}
+
+.discover-similar-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.discover-similar-row-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.discover-similar-score {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(217, 119, 6, 0.14);
+  color: #b45309;
+}
+
+:root[data-theme="dark"] .discover-similar-score,
+.app-shell.theme-dark .discover-similar-score {
+  background: rgba(251, 191, 36, 0.18);
+  color: #fcd34d;
+}
+
+.discover-similar-state {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink-muted);
+}
+
+.discover-similar-reason {
+  font-size: 12px;
+  line-height: 1.35;
+}

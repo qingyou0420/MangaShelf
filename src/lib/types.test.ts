@@ -30,13 +30,17 @@ describe("local library types", () => {
     expect(databasePathFor("D:\\Comics\\")).toBe("D:\\Comics\\manga-library.sqlite");
   });
 
-  it("picks extra bookshelf root for cache paths", () => {
+  it("picks extra bookshelf root for cache paths including zip:// tokens", () => {
+    const paths = {
+      bookshelfRoot: "E:\\书架",
+      databasePath: "E:\\书架\\manga-library.sqlite",
+      extraRoots: ["D:\\Extra"],
+    };
+    expect(cacheRootForPath("D:\\Extra\\书\\第01话\\001.jpg", paths)).toBe(
+      "D:\\Extra",
+    );
     expect(
-      cacheRootForPath("D:\\Extra\\书\\第01话\\001.jpg", {
-        bookshelfRoot: "E:\\书架",
-        databasePath: "E:\\书架\\manga-library.sqlite",
-        extraRoots: ["D:\\Extra"],
-      }),
+      cacheRootForPath("zip://D:/Extra/书/第01话.cbz::001.jpg", paths),
     ).toBe("D:\\Extra");
   });
 });

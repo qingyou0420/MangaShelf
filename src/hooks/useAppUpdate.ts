@@ -4,9 +4,10 @@ import {
   getAppVersion,
   openLocalInstaller,
 } from "../lib/api";
+import { loadCustomUpdateDir } from "../lib/defaults";
 import type { LocalInstallerPackage } from "../lib/types";
 
-export function useAppUpdate() {
+export function useAppUpdate(databasePath: string, canCheckUpdates: boolean) {
   const [appVersion, setAppVersion] = useState<string>();
   const [availableAppUpdate, setAvailableAppUpdate] =
     useState<LocalInstallerPackage>();
@@ -24,7 +25,19 @@ export function useAppUpdate() {
         // Version is decorative; ignore failures in non-Tauri shells.
       });
 
-    checkLocalInstallerUpdates()
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    setAvailableAppUpdate(undefined);
+    if (!canCheckUpdates) return;
+    let cancelled = false;
+    const customUpdateDir = loadCustomUpdateDir();
+    checkLocalInstallerUpdates(
+      customUpdateDir ? { searchPath: customUpdateDir } : undefined,
+    )
       .then((result) => {
         if (cancelled) {
           return;
@@ -40,7 +53,7 @@ export function useAppUpdate() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [databasePath, canCheckUpdates]);
 
   async function installAppUpdate(): Promise<string> {
     if (!availableAppUpdate?.path) {
@@ -49,7 +62,12 @@ export function useAppUpdate() {
     setIsOpeningAppInstaller(true);
     try {
       await openLocalInstaller(availableAppUpdate.path);
-      return `正在下载并安装 v${availableAppUpdate.version}，请按向导完成更新`;
+      const isRemote =
+        availableAppUpdate.path.startsWith("http://") ||
+        availableAppUpdate.path.startsWith("https://");
+      return isRemote
+        ? `正在下载并安装 v${availableAppUpdate.version}，请按向导完成更新`
+        : `已启动本地安装程序 v${availableAppUpdate.version}，请按向导完成更新`;
     } finally {
       setIsOpeningAppInstaller(false);
     }
